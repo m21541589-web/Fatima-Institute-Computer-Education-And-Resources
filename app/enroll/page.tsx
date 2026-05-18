@@ -262,7 +262,7 @@ export default function EnrollPage() {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-3 bg-white/5 border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
-                      placeholder="Muhammad"
+                      placeholder="Rai"
                     />
                   </div>
                   <div>
@@ -274,7 +274,7 @@ export default function EnrollPage() {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-3 bg-white/5 border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
-                      placeholder="Ali"
+                      placeholder="Mudassar"
                     />
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export default function EnrollPage() {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-3 bg-white/5 border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
-                      placeholder="ali@example.com"
+                      placeholder="mudassar@example.com"
                     />
                   </div>
                   <div>

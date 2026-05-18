@@ -26,7 +26,7 @@ export default function AllCoursesPage() {
       language: "Urdu / English",
       teacher: "Manzoor Ahmed",
       teacherRole: "Web Technology Lead",
-      teacherBio: "Full-stack developer with 8+ years of experience. Has built 100+ production websites.",
+      teacherBio: "Full-stack developer with 5+ years of experience. Has built 100+ production websites.",
       linear: "from-sky-400 to-cyan-400",
       syllabus: [
         "HTML5 & CSS3 Fundamentals",
@@ -58,7 +58,7 @@ export default function AllCoursesPage() {
       language: "Urdu / English",
       teacher: "Muhammad Ahamd",
       teacherRole: "Flutter Developer",
-      teacherBio: "Mobile app architect with 6+ years experience. 50+ apps deployed on Play Store and App Store.",
+      teacherBio: "Mobile app architect with 3+ years experience. 10+ apps deployed on Play Store and App Store.",
       linear: "from-blue-400 to-indigo-400",
       syllabus: [
         "Dart Basics & OOP Concepts",
@@ -120,7 +120,7 @@ export default function AllCoursesPage() {
       language: "Urdu / English",
       teacher: "Prof. M. Shafeeq & Meer Sahab",
       teacherRole: "Principal & UI/UX Expert",
-      teacherBio: "Combined 30+ years of design experience. Award-winning designers and educators.",
+      teacherBio: "Combined 10+ years of design experience. Award-winning designers and educators.",
       linear: "from-pink-400 to-rose-400",
       syllabus: [
         "Design Principles & Color Theory",
@@ -184,7 +184,7 @@ export default function AllCoursesPage() {
       language: "Urdu / English",
       teacher: "Muzammil Hussain",
       teacherRole: "WordPress Specialist",
-      teacherBio: "WordPress expert with 200+ websites built. Elementor and WooCommerce specialist.",
+      teacherBio: "WordPress expert with 50+ websites built. Elementor and WooCommerce specialist.",
       linear: "from-amber-400 to-orange-400",
       syllabus: [
         "WordPress Installation & Setup",
@@ -215,7 +215,7 @@ export default function AllCoursesPage() {
 
   return (
     <main className="bg-[#0B0B0B] text-white min-h-screen">
-      {/* Hero Section */}
+      {/* Hero Section (unchanged) */}
       <section
         className={`relative bg-linear-to-r from-sky-500 to-purple-600 py-24 md:py-32 overflow-hidden transition-all duration-1000 ease-out ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -238,7 +238,7 @@ export default function AllCoursesPage() {
         </div>
       </section>
 
-      {/* Quick Navigation */}
+      {/* Quick Navigation (unchanged) */}
       <section
         className={`sticky top-16 z-40 bg-[#0B0B0B]/95 backdrop-blur border-b border-gray-800 transition-all duration-1000 ease-out ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -287,15 +287,9 @@ export default function AllCoursesPage() {
                 index > 0 ? "mt-20 pt-20 border-t border-gray-800" : ""
               }`}
             >
-              {/* Course Header */}
+              {/* Course Header – SWAPPED: text left, image right */}
               <div className="flex flex-col lg:flex-row lg:items-start gap-8 mb-12">
-                <div className="w-full lg:w-2/5 xl:w-1/3 rounded-2xl overflow-hidden border border-gray-800 group">
-                  <img
-                    src={course.img}
-                    alt={`${course.title} course cover`}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
+                {/* Text content (now on left) */}
                 <div className="flex-1">
                   <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
                     {course.title}
@@ -313,10 +307,45 @@ export default function AllCoursesPage() {
                     <span className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 px-3 py-1 rounded-full text-sm">🗣️ {course.language}</span>
                   </div>
                 </div>
+                {/* Course image (now on right, larger) */}
+                <div className="w-full lg:w-1/2 rounded-2xl overflow-hidden border border-gray-800 group">
+                  <img
+                    src={course.img}
+                    alt={`${course.title} course cover`}
+                    className="w-full h-64 md:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
               </div>
 
               <div className="grid lg:grid-cols-3 gap-10">
-                {/* Main Content */}
+                {/* Instructor Card (Left) – ENLARGED PHOTO */}
+                <div className="lg:col-span-1 space-y-6">
+                  <div className="bg-white/5 border border-gray-800 rounded-2xl p-8 backdrop-blur-md text-center">
+                    <h3 className="text-xl font-bold text-white mb-6">👨‍🏫 Instructor</h3>
+                    <div className={`w-36 h-36 mx-auto rounded-full p-1 bg-linear-to-r ${course.linear} mb-4`}>
+                      <img
+                        src={course.teacherImg}
+                        alt={`${course.teacher} profile`}
+                        className="w-full h-full object-cover rounded-full border-4 border-[#0B0B0B]"
+                      />
+                    </div>
+                    <h4 className="text-2xl font-bold text-white">{course.teacher}</h4>
+                    <p className="text-sky-400 text-sm mt-1">{course.teacherRole}</p>
+                    <p className="text-gray-400 text-sm mt-4 leading-relaxed">{course.teacherBio}</p>
+                  </div>
+
+                  <Link
+                    href="/enroll"
+                    className="relative group block w-full"
+                  >
+                    <div className="absolute inset-0 bg-linear-to-r from-sky-500 to-purple-600 rounded-xl blur-md opacity-40 group-hover:opacity-70 transition" />
+                    <span className="relative block w-full text-center bg-linear-to-r from-sky-500 to-purple-600 text-white py-3 rounded-xl font-bold group-hover:scale-[1.02] transition-transform">
+                      Enroll Now – Free 🚀
+                    </span>
+                  </Link>
+                </div>
+
+                {/* Main Content (Right) – Syllabus, What You'll Learn, Requirements */}
                 <div className="lg:col-span-2 space-y-10">
                   {/* Syllabus */}
                   <div>
@@ -369,43 +398,13 @@ export default function AllCoursesPage() {
                     </ul>
                   </div>
                 </div>
-
-                {/* Sidebar Instructor Card */}
-                <div className="relative">
-                  <div className="sticky top-24 bg-white/5 border border-gray-800 rounded-2xl p-6 backdrop-blur-md">
-                    <h3 className="text-lg font-bold text-white mb-4">👨‍🏫 Instructor</h3>
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className={`w-16 h-16 rounded-full p-0.5 bg-linear-to-r ${course.linear}`}>
-                        <img
-                          src={course.teacherImg}
-                          alt={`${course.teacher} profile`}
-                          className="w-full h-full object-cover rounded-full border-2 border-[#0B0B0B]"
-                        />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-white">{course.teacher}</h4>
-                        <p className="text-sky-400 text-sm">{course.teacherRole}</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-400 text-sm mb-6">{course.teacherBio}</p>
-                    <Link
-                      href="/enroll"
-                      className="relative group block w-full"
-                    >
-                      <div className="absolute inset-0 bg-linear-to-r from-sky-500 to-purple-600 rounded-xl blur-md opacity-40 group-hover:opacity-70 transition" />
-                      <span className="relative block w-full text-center bg-linear-to-r from-sky-500 to-purple-600 text-white py-3 rounded-xl font-bold group-hover:scale-[1.02] transition-transform">
-                        Enroll Now – Free 🚀
-                      </span>
-                    </Link>
-                  </div>
-                </div>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Bottom CTA */}
+      {/* Bottom CTA (unchanged) */}
       <section
         className={`relative bg-linear-to-r from-sky-500 to-purple-600 py-20 overflow-hidden transition-all duration-1000 ease-out ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"

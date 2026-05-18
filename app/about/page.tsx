@@ -16,7 +16,7 @@ export default function AboutPage() {
     {
       name: "Ch. Naveed",
       role: "CEO & Founder",
-      bio: "15+ years of experience in education and technology. Leading the mission to make quality tech education accessible to everyone in Pakistan.",
+      bio: "12+ years of experience in education and technology. Leading the mission to make quality tech education accessible to everyone in Pakistan.",
       expertise: ["Leadership", "Vision", "Strategy"],
       linear: "from-sky-400 to-cyan-400",
       img: "/ceo1.jpg",
@@ -24,7 +24,7 @@ export default function AboutPage() {
     {
       name: "Prof. M. Shafeeq",
       role: "Principal",
-      bio: "Award-winning educator and designer with over 20 years of teaching experience. Ensures every course meets the highest academic standards.",
+      bio: "Award-winning educator and designer with over 10 years of teaching experience. Ensures every course meets the highest academic standards.",
       expertise: ["Education Management", "Graphic Design", "Curriculum"],
       linear: "from-purple-400 to-pink-400",
       img: "/shafiq sab.jpeg",
@@ -32,7 +32,7 @@ export default function AboutPage() {
     {
       name: "Manzoor Ahmed",
       role: "Web Technology Lead",
-      bio: "Full-stack developer with 8+ years of industry experience. Specializes in React, Next.js, and modern web technologies.",
+      bio: "Full-stack developer with 5+ years of industry experience. Specializes in React, Next.js, and modern web technologies.",
       expertise: ["Web Development", "React", "Next.js"],
       linear: "from-blue-400 to-indigo-400",
       img: "/manzoor sab.jpeg",
@@ -48,7 +48,7 @@ export default function AboutPage() {
     {
       name: "Muhammad Ahamd",
       role: "Flutter App Developer",
-      bio: "Mobile app architect with expertise in cross-platform development. Has deployed 50+ apps on Play Store and App Store.",
+      bio: "Mobile app architect with expertise in cross-platform development. Has deployed 10+ apps on Play Store and App Store.",
       expertise: ["Flutter", "Dart", "Firebase"],
       linear: "from-cyan-400 to-blue-400",
       img: "/Sir Ahmad.jpeg",
@@ -64,7 +64,7 @@ export default function AboutPage() {
     {
       name: "Muzammil Hussain",
       role: "WordPress Specialist",
-      bio: "WordPress expert who has built 200+ websites. Believes anyone can build a professional website without coding.",
+      bio: "WordPress expert who has built 50+ websites. Believes anyone can build a professional website without coding.",
       expertise: ["WordPress", "Elementor", "WooCommerce"],
       linear: "from-amber-400 to-orange-400",
       img: "/muzamil sab.jpeg",

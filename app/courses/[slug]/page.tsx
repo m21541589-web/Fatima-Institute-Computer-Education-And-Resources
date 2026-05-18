@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
 
@@ -14,7 +14,7 @@ const allCoursesList = [
   { slug: "wordpress", title: "WordPress Development", img: "/word press.jpeg", duration: "4 Weeks", linear: "from-amber-400 to-orange-400" },
 ];
 
-// Course data (unchanged)
+// Complete course data – all entries fully defined
 const coursesData: Record<string, any> = {
   "web-development": {
     title: "Web Development",
@@ -28,7 +28,7 @@ const coursesData: Record<string, any> = {
     teacher: {
       name: "Manzoor Ahmed",
       role: "Web Technology Lead",
-      bio: "Full-stack developer with 8+ years of experience. Has built 100+ production websites.",
+      bio: "Full-stack developer with 5+ years of experience. Has built 100+ production websites.",
       img: "/manzoor sab.jpeg",
     },
     linear: "from-sky-400 to-cyan-400",
@@ -63,7 +63,7 @@ const coursesData: Record<string, any> = {
     teacher: {
       name: "Muhammad Ahamd",
       role: "Flutter Developer",
-      bio: "Mobile app architect with 6+ years experience. 50+ apps deployed on Play Store and App Store.",
+      bio: "Mobile app architect with 3+ years experience. 10+ apps deployed on Play Store and App Store.",
       img: "/Sir Ahmad.jpeg",
     },
     linear: "from-blue-400 to-indigo-400",
@@ -131,7 +131,7 @@ const coursesData: Record<string, any> = {
     teacher: {
       name: "Prof. M. Shafeeq & Meer Sahab",
       role: "Principal & UI/UX Expert",
-      bio: "Combined 30+ years of design experience. Award-winning designers and educators.",
+      bio: "Combined 10+ years of design experience. Award-winning designers and educators.",
       img: "/shafiq sab.jpeg",
     },
     linear: "from-pink-400 to-rose-400",
@@ -199,7 +199,7 @@ const coursesData: Record<string, any> = {
     teacher: {
       name: "Muzammil Hussain",
       role: "WordPress Specialist",
-      bio: "WordPress expert with 200+ websites built. Elementor and WooCommerce specialist.",
+      bio: "WordPress expert with 50+ websites built. Elementor and WooCommerce specialist.",
       img: "/muzamil sab.jpeg",
     },
     linear: "from-amber-400 to-orange-400",
@@ -227,7 +227,6 @@ export default function CourseDetailPage() {
 
   const [isVisible, setIsVisible] = useState(false);
 
-  // Trigger the animation sequence shortly after mount
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
@@ -239,7 +238,6 @@ export default function CourseDetailPage() {
 
   const otherCourses = allCoursesList.filter((c) => c.slug !== slug);
 
-  // Stagger delays for each section
   const delays = {
     hero: 0,
     content: 300,
@@ -249,7 +247,7 @@ export default function CourseDetailPage() {
 
   return (
     <main className="bg-[#0B0B0B] text-white min-h-screen">
-      {/* Hero Section */}
+      {/* Hero Section – unchanged */}
       <section
         className={`relative bg-linear-to-r from-sky-500 to-purple-600 py-20 md:py-28 overflow-hidden transition-all duration-1000 ease-out ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -266,14 +264,6 @@ export default function CourseDetailPage() {
           </Link>
 
           <div className="flex flex-col lg:flex-row items-start gap-8">
-            {/* Course image */}
-            <div className="w-full lg:w-1/3 xl:w-1/4 rounded-2xl overflow-hidden border border-gray-800 group">
-              <img
-                src={course.img}
-                alt={course.title}
-                className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
             <div className="flex-1">
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">{course.title}</h1>
               <p className={`text-xl font-semibold mb-4 bg-linear-to-r ${course.linear} bg-clip-text text-transparent`}>
@@ -288,33 +278,61 @@ export default function CourseDetailPage() {
                 <span className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 px-4 py-1.5 rounded-full text-sm">🗣️ {course.language}</span>
               </div>
             </div>
+
+            <div className="w-full lg:w-1/2 rounded-2xl overflow-hidden border border-gray-800 group">
+              <img
+                src={course.img}
+                alt={course.title}
+                className="w-full h-72 md:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Course Content */}
+      {/* Course Content – Full screen height, instructor left, syllabus right */}
       <section
-        className={`py-12 md:py-16 transition-all duration-1000 ease-out ${
+        className={`h-screen py-8 md:py-12 transition-all duration-1000 ease-out ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         }`}
         style={{ transitionDelay: `${delays.content}ms` }}
       >
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid lg:grid-cols-3 gap-10">
-            {/* Main Content - Syllabus */}
-            <div className="lg:col-span-2 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 h-full">
+          <div className="grid lg:grid-cols-3 gap-10 h-full">
+            {/* Instructor Card (Left) – enlarged photo */}
+            <div className="lg:col-span-1 flex flex-col justify-center space-y-6">
+              <div className="bg-white/5 border border-gray-800 rounded-2xl p-8 backdrop-blur-md text-center">
+                <h3 className="text-xl font-bold text-white mb-6">👨‍🏫 Your Instructor</h3>
+                <div className={`w-36 h-36 mx-auto rounded-full p-1 bg-linear-to-r ${course.linear} mb-4`}>
+                  <img
+                    src={course.teacher.img}
+                    alt={course.teacher.name}
+                    className="w-full h-full object-cover rounded-full border-4 border-[#0B0B0B]"
+                  />
+                </div>
+                <h4 className="text-2xl font-bold text-white">{course.teacher.name}</h4>
+                <p className="text-sky-400 text-sm mt-1">{course.teacher.role}</p>
+                <p className="text-gray-400 text-sm mt-4 leading-relaxed">{course.teacher.bio}</p>
+              </div>
+
+              <Link href="/enroll" className="relative group block w-full">
+                <div className="absolute inset-0 bg-linear-to-r from-sky-500 to-purple-600 rounded-xl blur-md opacity-40 group-hover:opacity-70 transition" />
+                <span className="relative block w-full text-center bg-linear-to-r from-sky-500 to-purple-600 text-white py-4 rounded-xl font-bold text-lg group-hover:scale-[1.02] transition-transform">
+                  Enroll Now – Free 🚀
+                </span>
+              </Link>
+            </div>
+
+            {/* Main Content (Right) – scrollable */}
+            <div className="lg:col-span-2 overflow-y-auto space-y-10 pr-2 custom-scrollbar">
               <div>
                 <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                   <span className="w-1.5 h-8 bg-linear-to-r from-sky-400 to-purple-500 rounded-full" />
                   📚 Course Syllabus
                 </h2>
-
                 <div className="space-y-4">
                   {course.syllabus.map((week: any) => (
-                    <div
-                      key={week.week}
-                      className="bg-white/5 border border-gray-800 rounded-xl p-5 hover:border-sky-500/50 transition-colors"
-                    >
+                    <div key={week.week} className="bg-white/5 border border-gray-800 rounded-xl p-5 hover:border-sky-500/50 transition-colors">
                       <h3 className="text-lg font-bold text-white mb-3">
                         Week {week.week}: {week.title}
                       </h3>
@@ -330,7 +348,6 @@ export default function CourseDetailPage() {
                 </div>
               </div>
 
-              {/* What You'll Learn */}
               <div>
                 <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                   <span className="w-1.5 h-8 bg-linear-to-r from-sky-400 to-purple-500 rounded-full" />
@@ -345,7 +362,6 @@ export default function CourseDetailPage() {
                 </ul>
               </div>
 
-              {/* Requirements */}
               <div>
                 <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                   <span className="w-1.5 h-8 bg-linear-to-r from-sky-400 to-purple-500 rounded-full" />
@@ -359,39 +375,6 @@ export default function CourseDetailPage() {
                   ))}
                 </ul>
               </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Instructor Card */}
-              <div className="bg-white/5 border border-gray-800 rounded-2xl p-6 backdrop-blur-md">
-                <h3 className="text-lg font-bold text-white mb-4">👨‍🏫 Your Instructor</h3>
-                <div className="flex items-center gap-4">
-                  <div className={`w-16 h-16 rounded-full p-0.5 bg-linear-to-r ${course.linear}`}>
-                    <img
-                      src={course.teacher.img}
-                      alt={course.teacher.name}
-                      className="w-full h-full object-cover rounded-full border-2 border-[#0B0B0B]"
-                    />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white">{course.teacher.name}</h4>
-                    <p className="text-sky-400 text-sm">{course.teacher.role}</p>
-                  </div>
-                </div>
-                <p className="text-gray-400 text-sm mt-4">{course.teacher.bio}</p>
-              </div>
-
-              {/* Enroll Button */}
-              <Link
-                href="/enroll"
-                className="relative group block w-full"
-              >
-                <div className="absolute inset-0 bg-linear-to-r from-sky-500 to-purple-600 rounded-xl blur-md opacity-40 group-hover:opacity-70 transition" />
-                <span className="relative block w-full text-center bg-linear-to-r from-sky-500 to-purple-600 text-white py-4 rounded-xl font-bold text-lg group-hover:scale-[1.02] transition-transform">
-                  Enroll Now – Free 🚀
-                </span>
-              </Link>
             </div>
           </div>
         </div>
@@ -425,10 +408,7 @@ export default function CourseDetailPage() {
           </div>
 
           <div className="text-center mt-10">
-            <Link
-              href="/courses"
-              className="relative group inline-flex"
-            >
+            <Link href="/courses" className="relative group inline-flex">
               <div className="absolute inset-0 bg-linear-to-r from-sky-500 to-purple-600 rounded-full blur-lg opacity-50 group-hover:opacity-80 transition" />
               <span className="relative bg-white/5 backdrop-blur border border-sky-500/50 text-sky-300 px-8 py-3 rounded-full font-bold hover:bg-sky-500/10 transition">
                 View All Courses →
@@ -451,10 +431,7 @@ export default function CourseDetailPage() {
           <p className="text-xl mb-8 text-white/90">
             Join {course.students}+ students already learning {course.title}
           </p>
-          <Link
-            href="/enroll"
-            className="relative group inline-flex"
-          >
+          <Link href="/enroll" className="relative group inline-flex">
             <div className="absolute inset-0 bg-white/20 rounded-full blur-lg opacity-50 group-hover:opacity-80 transition" />
             <span className="relative bg-white text-sky-600 px-10 py-4 rounded-full font-bold text-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] hover:scale-105 transition-all">
               Enroll for Free →

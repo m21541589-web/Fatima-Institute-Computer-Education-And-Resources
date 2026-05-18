@@ -169,7 +169,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-2.5 bg-white/5 border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
-                      placeholder="John Doe"
+                      placeholder="Rai Mudassar"
                     />
                   </div>
                   <div>
@@ -181,7 +181,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-2.5 bg-white/5 border border-gray-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
-                      placeholder="john@example.com"
+                      placeholder="mudassar@example.com"
                     />
                   </div>
                 </div>
